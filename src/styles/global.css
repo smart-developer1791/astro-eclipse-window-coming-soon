@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Manrope', 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(125, 211, 252, 0.28);
+    color: #f8fafc;
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orbit-float {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: translateY(0px);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@layer utilities {
+  .orbit-spin {
+    animation: orbit-spin 22s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .orbit-spin-reverse {
+    animation: orbit-spin-reverse 28s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .orbit-float {
+    animation: orbit-float 4.8s ease-in-out infinite;
+  }
+
+  .orbit-float-delayed {
+    animation: orbit-float 4.8s ease-in-out infinite 1.6s;
+  }
+}

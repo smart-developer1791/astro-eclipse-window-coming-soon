@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+---
+
+<header class="fixed inset-x-0 top-0 z-50">
+  <div class="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between gap-4 rounded-full border border-white/12 bg-slate-950/55 px-4 py-3 shadow-[0_20px_70px_rgba(0,0,0,0.28)] backdrop-blur-xl">
+      <a class="inline-flex items-center gap-3" href="/" aria-label={`${site.name} home`}>
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-cyan-200/20 bg-cyan-200/10 font-display text-base font-bold uppercase tracking-[0.22em] text-cyan-100">
+          U
+        </span>
+        <span>
+          <strong class="block font-display text-sm font-bold uppercase tracking-[0.22em] text-white">{site.name}</strong>
+          <span class="block text-[0.68rem] uppercase tracking-[0.18em] text-slate-400">Launch window</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+        {site.nav.map((item) => (
+          <a class="rounded-full px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-slate-300 transition hover:bg-white/6 hover:text-white" href={item.href}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <a class="inline-flex items-center justify-center rounded-full border border-cyan-200/20 bg-cyan-200/12 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-cyan-100 transition hover:border-cyan-100/35 hover:bg-cyan-100/15" href="/launch-status.json">
+        Status feed
+      </a>
+    </div>
+  </div>
+</header>

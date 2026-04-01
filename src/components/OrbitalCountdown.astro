@@ -1,0 +1,113 @@
+---
+import { countdownDurationMs, site } from '../data/site';
+
+interface Props {
+  target: string;
+  origin: string;
+  loopParam?: string;
+}
+
+const { target, origin, loopParam = site.loopParam } = Astro.props;
+
+const initialValues = {
+  days: '000',
+  hours: '00',
+  minutes: '00',
+  seconds: '00'
+};
+---
+
+<div
+  class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/50 p-5 shadow-[0_38px_130px_rgba(0,0,0,0.32)] backdrop-blur-2xl sm:p-6"
+  data-orbital-countdown
+  data-target={target}
+  data-origin={origin}
+  data-loop-param={loopParam}
+  data-duration={countdownDurationMs}
+>
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(23rem,31rem)] lg:items-center">
+    <div class="max-w-xl">
+      <p class="inline-flex rounded-full border border-white/10 bg-white/6 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-slate-300">
+        {site.heroEyebrow}
+      </p>
+      <h1 id="window" class="mt-6 max-w-[11ch] font-display text-[3rem] font-bold uppercase leading-[0.9] tracking-[0.02em] text-white sm:text-[4.2rem] xl:text-[5.5rem]">
+        {site.heroTitle}
+      </h1>
+      <p class="mt-6 max-w-2xl text-base leading-8 text-slate-300">
+        {site.heroCopy}
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a class="inline-flex items-center justify-center rounded-full border border-cyan-200/25 bg-cyan-200 px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-100" href={site.primaryCta.href}>
+          {site.primaryCta.label}
+        </a>
+        <a class="inline-flex items-center justify-center rounded-full border border-white/12 bg-white/6 px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-slate-100 transition hover:-translate-y-0.5 hover:bg-white/10" href={site.secondaryCta.href}>
+          {site.secondaryCta.label}
+        </a>
+      </div>
+
+      <ul class="mt-8 grid gap-3 text-sm text-slate-300">
+        {site.protocol.map((item) => (
+          <li class="flex gap-3 rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3">
+            <span class="mt-1 h-2 w-2 rounded-full bg-cyan-200"></span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <p class="mt-6 text-[0.74rem] uppercase tracking-[0.18em] text-slate-500">
+        {site.heroNote}
+      </p>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[18rem] py-6 sm:max-w-[24rem] sm:py-8 lg:max-w-[31rem] lg:py-0">
+      <div class="relative aspect-square rounded-full border border-white/10 bg-[radial-gradient(circle_at_center,rgba(10,22,33,0.88)_0%,rgba(5,10,15,0.8)_54%,rgba(5,9,14,0.35)_100%)] shadow-[0_30px_120px_rgba(0,0,0,0.35)]">
+        <svg viewBox="0 0 100 100" class="pointer-events-none absolute inset-0 h-full w-full">
+          <circle cx="50" cy="50" r="43" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="0.6" />
+          <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(125,211,252,0.28)" stroke-width="0.55" stroke-dasharray="2.2 3.8" class="orbit-spin origin-center" />
+          <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(250,204,21,0.22)" stroke-width="0.5" stroke-dasharray="1.4 4.2" class="orbit-spin-reverse origin-center" />
+          <ellipse cx="50" cy="50" rx="24" ry="16" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="0.6" />
+          <path d="M 22 50 A 28 28 0 0 1 78 50" fill="none" stroke="rgba(125,211,252,0.45)" stroke-width="0.7" stroke-linecap="round" />
+          <path d="M 28 61 A 24 24 0 0 0 72 61" fill="none" stroke="rgba(250,204,21,0.32)" stroke-width="0.7" stroke-linecap="round" />
+          <circle cx="50" cy="12" r="1.8" fill="rgba(125,211,252,0.95)" class="orbit-float" />
+          <circle cx="85" cy="50" r="1.7" fill="rgba(250,204,21,0.92)" class="orbit-float-delayed" />
+          <circle cx="50" cy="88" r="1.8" fill="rgba(255,255,255,0.88)" class="orbit-float" />
+          <circle cx="15" cy="50" r="1.7" fill="rgba(148,163,184,0.9)" class="orbit-float-delayed" />
+        </svg>
+
+        <div class="absolute inset-[18%] rounded-full border border-white/12 bg-[radial-gradient(circle_at_35%_35%,rgba(253,255,255,0.12),rgba(14,24,35,0.96)_50%,rgba(5,9,13,1)_100%)] shadow-[inset_0_0_40px_rgba(255,255,255,0.04),0_0_80px_rgba(125,211,252,0.08)]">
+          <div class="absolute inset-[14%] rounded-full border border-white/8 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.08),rgba(3,6,10,0.98)_74%)]"></div>
+          <div class="absolute inset-[33%] rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.22),rgba(255,255,255,0.06)_18%,rgba(5,7,11,0.96)_64%)] shadow-[0_0_80px_rgba(250,204,21,0.08)]"></div>
+          <div class="absolute inset-x-[28%] top-[20%] h-[30%] rounded-full bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.12),transparent_68%)] blur-xl"></div>
+        </div>
+
+        <div class="absolute left-1/2 top-2 -translate-x-1/2 rounded-2xl border border-white/10 bg-slate-950/70 px-3 py-2 text-center shadow-[0_16px_40px_rgba(0,0,0,0.25)] backdrop-blur-lg sm:top-5 sm:px-4 sm:py-3">
+          <p class="text-[0.62rem] uppercase tracking-[0.18em] text-slate-500">Days</p>
+          <p class="mt-2 font-display text-[1.85rem] font-bold uppercase leading-none tracking-[0.06em] text-white sm:text-[2.2rem]" data-unit-value="days">{initialValues.days}</p>
+        </div>
+
+        <div class="absolute right-0 top-1/2 -translate-y-1/2 rounded-2xl border border-white/10 bg-slate-950/70 px-3 py-2 text-center shadow-[0_16px_40px_rgba(0,0,0,0.25)] backdrop-blur-lg sm:right-4 sm:px-4 sm:py-3">
+          <p class="text-[0.62rem] uppercase tracking-[0.18em] text-slate-500">Hours</p>
+          <p class="mt-2 font-display text-[1.85rem] font-bold uppercase leading-none tracking-[0.06em] text-white sm:text-[2.2rem]" data-unit-value="hours">{initialValues.hours}</p>
+        </div>
+
+        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-2xl border border-white/10 bg-slate-950/70 px-3 py-2 text-center shadow-[0_16px_40px_rgba(0,0,0,0.25)] backdrop-blur-lg sm:bottom-5 sm:px-4 sm:py-3">
+          <p class="text-[0.62rem] uppercase tracking-[0.18em] text-slate-500">Minutes</p>
+          <p class="mt-2 font-display text-[1.85rem] font-bold uppercase leading-none tracking-[0.06em] text-white sm:text-[2.2rem]" data-unit-value="minutes">{initialValues.minutes}</p>
+        </div>
+
+        <div class="absolute left-0 top-1/2 -translate-y-1/2 rounded-2xl border border-white/10 bg-slate-950/70 px-3 py-2 text-center shadow-[0_16px_40px_rgba(0,0,0,0.25)] backdrop-blur-lg sm:left-4 sm:px-4 sm:py-3">
+          <p class="text-[0.62rem] uppercase tracking-[0.18em] text-slate-500">Seconds</p>
+          <p class="mt-2 font-display text-[1.85rem] font-bold uppercase leading-none tracking-[0.06em] text-white sm:text-[2.2rem]" data-unit-value="seconds">{initialValues.seconds}</p>
+        </div>
+
+        <div class="absolute inset-x-[16%] bottom-[24%] rounded-full border border-cyan-200/16 bg-cyan-200/8 px-1 sm:px-4 py-1 sm:py-3 text-center shadow-[0_18px_50px_rgba(0,0,0,0.22)] backdrop-blur-lg sm:inset-x-[22%] sm:bottom-[28%] xl:bottom-[22%]">
+          <p class="text-[0.62rem] uppercase tracking-[0.22em] text-slate-500">Status</p>
+          <p class="mt-2 font-display text-lg font-bold uppercase tracking-[0.1em] text-cyan-100" data-countdown-state>Orbit stable</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../scripts/orbitalCountdown.ts"></script>

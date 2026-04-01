@@ -1,0 +1,49 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGlowLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 120) rotate(90) scale(220)">
+      <stop stop-color="#67E8F9" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#67E8F9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgGlowRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(990 500) rotate(90) scale(240)">
+      <stop stop-color="#FDE68A" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#FDE68A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(854 314) rotate(90) scale(170)">
+      <stop stop-color="#A5F3FC" stop-opacity="0.18"/>
+      <stop offset="0.55" stop-color="#0F2230" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#07111A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="disc" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(820 286) rotate(55) scale(130)">
+      <stop stop-color="#F8FAFC" stop-opacity="0.22"/>
+      <stop offset="0.2" stop-color="#1C2C3A" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#05080D"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#07111A"/>
+  <rect width="1200" height="630" fill="url(#bgGlowLeft)"/>
+  <rect width="1200" height="630" fill="url(#bgGlowRight)"/>
+
+  <rect x="70" y="70" width="1060" height="490" rx="34" fill="#0B1520" fill-opacity="0.86" stroke="#E2E8F0" stroke-opacity="0.12"/>
+
+  <text x="130" y="172" fill="#C8D6E5" font-family="Space Grotesk, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="8">ECLIPSE WINDOW</text>
+  <text x="130" y="272" fill="#F8FAFC" font-family="Space Grotesk, Arial, sans-serif" font-size="72" font-weight="700">Umbra</text>
+  <text x="130" y="346" fill="#F8FAFC" font-family="Space Grotesk, Arial, sans-serif" font-size="72" font-weight="700">Coming Soon</text>
+  <text x="130" y="408" fill="#94A3B8" font-family="Manrope, Arial, sans-serif" font-size="28">Astro eclipse launch page.</text>
+
+  <circle cx="854" cy="314" r="170" fill="url(#halo)"/>
+  <circle cx="854" cy="314" r="146" fill="none" stroke="#E2E8F0" stroke-opacity="0.12" stroke-width="2"/>
+  <circle cx="854" cy="314" r="126" fill="none" stroke="#67E8F9" stroke-opacity="0.34" stroke-width="3" stroke-dasharray="8 14"/>
+  <circle cx="854" cy="314" r="98" fill="none" stroke="#FDE68A" stroke-opacity="0.28" stroke-width="3" stroke-dasharray="5 16"/>
+  <ellipse cx="854" cy="314" rx="58" ry="154" fill="none" stroke="#E2E8F0" stroke-opacity="0.08" stroke-width="1.6"/>
+  <ellipse cx="854" cy="314" rx="154" ry="58" fill="none" stroke="#E2E8F0" stroke-opacity="0.08" stroke-width="1.6"/>
+
+  <circle cx="854" cy="314" r="84" fill="url(#disc)"/>
+  <circle cx="892" cy="302" r="80" fill="#07111A"/>
+
+  <path d="M768 314C768 266.52 806.52 228 854 228" stroke="#F8FAFC" stroke-opacity="0.82" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="854" cy="188" r="7" fill="#67E8F9"/>
+  <circle cx="980" cy="314" r="7" fill="#FDE68A"/>
+  <circle cx="854" cy="440" r="7" fill="#E2E8F0"/>
+  <circle cx="728" cy="314" r="7" fill="#94A3B8"/>
+</svg>

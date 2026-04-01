@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+---
+
+<footer id="protocol" class="border-t border-white/8 pb-8 pt-6">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-4 rounded-[1.75rem] border border-white/10 bg-slate-950/45 px-5 py-5 backdrop-blur-lg sm:grid-cols-3">
+      {site.footerItems.map((item) => (
+        <div>
+          <p class="text-[0.68rem] uppercase tracking-[0.18em] text-slate-500">{item.label}</p>
+          <p class="mt-2 font-display text-lg font-bold uppercase tracking-[0.06em] text-slate-100">{item.value}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-4 text-[0.7rem] uppercase tracking-[0.16em] text-slate-500">
+      Built as a restrained eclipse-window release surface for a clearer coming-soon narrative.
+    </p>
+  </div>
+</footer>

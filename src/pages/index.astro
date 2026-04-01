@@ -1,0 +1,49 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import OrbitalCountdown from '../components/OrbitalCountdown.astro';
+import { absoluteUrl, site } from '../data/site';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: site.legalName,
+    url: site.url,
+    email: site.email,
+    description: site.description
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: `${site.name} launch window`,
+    startDate: site.launchDate,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+    location: {
+      '@type': 'VirtualLocation',
+      url: absoluteUrl('/')
+    },
+    description: site.description
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: `${site.name} eclipse window coming soon page`,
+    url: absoluteUrl('/'),
+    description: site.description
+  }
+];
+---
+
+<MainLayout
+  title="Umbra | Eclipse window coming soon"
+  description={site.description}
+  path="/"
+  schema={schema}
+>
+  <section class="pb-20 pt-28 sm:pb-24 sm:pt-32">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <OrbitalCountdown target={site.launchDate} origin={site.countdownOrigin} />
+    </div>
+  </section>
+</MainLayout>
